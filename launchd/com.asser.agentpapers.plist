@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.asser.agentpapers</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/python3</string>
+    <string>/Users/deathcode22/agent-papers-daily/digest.py</string>
+  </array>
+  <key>WorkingDirectory</key><string>/Users/deathcode22/agent-papers-daily</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key><string>/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin</string>
+  </dict>
+  <!-- every morning at 08:30; a Mac that was asleep runs it on wake -->
+  <key>StartCalendarInterval</key>
+  <dict><key>Hour</key><integer>8</integer><key>Minute</key><integer>30</integer></dict>
+  <key>StandardOutPath</key><string>/Users/deathcode22/Library/Logs/agent-papers-daily.log</string>
+  <key>StandardErrorPath</key><string>/Users/deathcode22/Library/Logs/agent-papers-daily.log</string>
+</dict>
+</plist>
