@@ -1,6 +1,6 @@
 # Agent Papers Daily
 
-Every morning this repository picks the five newest arXiv papers on **AI psychology**: studying language models and agents the way psychology studies people. That covers theory of mind, personality and personas, emotion and empathy, cognitive biases, self-knowledge and introspection, sycophancy and deception, moral judgment, and how agents behave in groups. It is the reading list for my PhD research on the psychology of agentic AI, kept in the open so others in the area can use it too.
+Every morning this repository picks between three and nine of the newest arXiv papers on **AI psychology**: studying language models and agents the way psychology studies people. That covers theory of mind, personality and personas, emotion and empathy, cognitive biases, self-knowledge and introspection, sycophancy and deception, moral judgment, and how agents behave in groups. It is the reading list for my PhD research on the psychology of agentic AI, kept in the open so others in the area can use it too.
 
 Each entry gives the paper's opening question and the sentence from its abstract that states the main finding, so you can skim a day in a minute.
 
@@ -22,7 +22,7 @@ The digest is built automatically by [`digest.py`](digest.py), which runs once a
 
 ## How papers are picked
 
-`digest.py` asks the arXiv API for the newest papers in cs.CL, cs.AI, cs.HC, cs.CY, cs.MA and cs.LG whose abstracts mention a psychology theme. A paper must be about language models or AI agents to count. Each one is scored against ten topics (theory of mind, personality and persona, emotion and empathy, cognitive biases, machine psychology, self-knowledge, sycophancy and deception, morality and values, agents in society, human-AI interaction), with title matches counting triple. The top five not already listed are kept, with at most two led by the same topic so each day stays varied. Edit `TOPICS` to follow a different area.
+`digest.py` asks the arXiv API for the newest papers in cs.CL, cs.AI, cs.HC, cs.CY, cs.MA and cs.LG whose abstracts mention a psychology theme. A paper must be about language models or AI agents to count. Each one is scored against ten topics (theory of mind, personality and persona, emotion and empathy, cognitive biases, machine psychology, self-knowledge, sycophancy and deception, morality and values, agents in society, human-AI interaction), with title matches counting triple. Each day takes a random number of the top papers not already listed, from three to nine, with at most two led by the same topic so the day stays varied. Each paper is added in its own commit. Edit `TOPICS` to follow a different area.
 
 ## Run your own
 

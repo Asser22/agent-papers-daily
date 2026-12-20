@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import random
 import re
 import subprocess
 import sys
@@ -35,7 +36,8 @@ ROOT = Path(__file__).resolve().parent
 SEEN = ROOT / "seen.json"
 CONFIG = Path.home() / ".config" / "agent-papers-daily" / "telegram.env"
 REPO_URL = "https://github.com/Asser22/agent-papers-daily"
-PER_DAY = 5
+# Papers per day, picked at random in this range. Each paper is its own commit.
+PER_DAY = (3, 9)
 
 # Topic -> phrases. A paper's score is the number of phrase hits, weighted by
 # where the phrase appears (title counts triple). Psychology topics come first
@@ -204,18 +206,20 @@ def main() -> None:
         if s:
             ranked.append((s, p, topics))
     ranked.sort(key=lambda t: -t[0])
-    # Keep the day varied: at most two papers led by the same topic.
-    picks, led = [], {}
+    want = random.randint(*PER_DAY)
+    # Keep the day varied: at most two papers led by the same topic, relaxed
+    # only if that leaves the day short.
+    picks, led, spare = [], {}, []
     for _, p, topics in ranked:
-        if len(picks) == PER_DAY:
-            break
-        lead = topics[0]
-        if led.get(lead, 0) >= 2:
-            continue
-        led[lead] = led.get(lead, 0) + 1
         p["topics"] = topics
-        p["opening"], p["finding"] = summarize(p)
+        if led.get(topics[0], 0) >= 2:
+            spare.append(p)
+            continue
+        led[topics[0]] = led.get(topics[0], 0) + 1
         picks.append(p)
+    picks = (picks + spare)[:want]
+    for p in picks:
+        p["opening"], p["finding"] = summarize(p)
 
     if not picks:
         telegram(f"agent-papers-daily {day}: no matching papers today, nothing committed.")
@@ -227,19 +231,20 @@ def main() -> None:
         print(text)
         return
 
+    # One commit per paper: the day's file grows by one entry each time.
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(text + "\n")
-    seen.update(p["id"] for p in picks)
-    SEEN.write_text(json.dumps(sorted(seen), indent=0) + "\n")
-    days = sorted((ROOT / "papers").rglob("*.md"))
-    update_readme(day, picks, len(days), len(seen))
-
-    git("add", "-A")
-    git("commit", "--quiet", "-m", f"Digest for {day}: {len(picks)} papers")
+    days = len(list((ROOT / "papers").rglob("*.md"))) + 1
+    for i in range(1, len(picks) + 1):
+        target.write_text(render(day, picks[:i]) + "\n")
+        seen.add(picks[i - 1]["id"])
+        SEEN.write_text(json.dumps(sorted(seen), indent=0) + "\n")
+        update_readme(day, picks[:i], days, len(seen))
+        git("add", "-A")
+        git("commit", "--quiet", "-m", f"{day}: add {picks[i - 1]['title'][:90]}")
     git("push", "--quiet")
     sha = git("rev-parse", "--short", "HEAD")
 
-    lines = [f"✅ agent-papers-daily {day}: {len(picks)} papers committed ({sha})"]
+    lines = [f"✅ agent-papers-daily {day}: {len(picks)} papers, {len(picks)} commits pushed ({sha})"]
     lines += [f"• {p['title']}" for p in picks]
     lines += [f"{REPO_URL}/blob/main/papers/{day[:4]}/{day}.md"]
     telegram("\n".join(lines))
