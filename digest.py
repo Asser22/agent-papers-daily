@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
-"""Daily digest of new arXiv papers on LLM agents, reasoning and AI behavior.
+"""Daily digest of new arXiv papers on AI psychology.
 
-Each run asks arXiv for the newest papers in cs.CL, cs.AI, cs.LG and cs.MA,
-scores them against the topics below, writes the best ones to
-papers/YYYY/YYYY-MM-DD.md, refreshes the README, commits, pushes and sends a
-Telegram message with what was added.
+AI psychology here means studying language models and agents the way
+psychology studies people: theory of mind, personality and personas,
+emotion, cognitive biases, self-knowledge, sycophancy and deception, moral
+judgment, and how agents behave together.
 
-Standard library only. Optional: if Ollama is running with a model, each paper
-gets a one-line plain-English summary.
+Each run asks arXiv for the newest papers in cs.CL, cs.AI, cs.HC, cs.CY, cs.MA
+and cs.LG that mention these themes, scores them against the topics below,
+writes the best ones to papers/YYYY/YYYY-MM-DD.md, refreshes the README,
+commits, pushes and sends a Telegram message with what was added.
+
+Standard library only, no language model needed: each entry shows the
+abstract's opening line and the sentence that states the main finding.
 
     python3 digest.py              # full run
     python3 digest.py --dry-run    # print the digest, change nothing
@@ -18,7 +23,6 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
-import os
 import re
 import subprocess
 import sys
@@ -33,26 +37,44 @@ CONFIG = Path.home() / ".config" / "agent-papers-daily" / "telegram.env"
 REPO_URL = "https://github.com/Asser22/agent-papers-daily"
 PER_DAY = 5
 
-# Topic -> phrases. A paper's score is the number of topics it touches,
-# weighted by where the phrase appears (title counts double).
+# Topic -> phrases. A paper's score is the number of phrase hits, weighted by
+# where the phrase appears (title counts triple). Psychology topics come first
+# and carry the weight; the last two only break ties.
 TOPICS = {
-    "LLM agents": ["llm agent", "language agent", "agentic", "autonomous agent", "tool use", "tool-use", "web agent"],
-    "Multi-agent": ["multi-agent", "multiagent", "agent society", "agents collaborate", "debate"],
-    "Reasoning": ["chain-of-thought", "chain of thought", "reasoning trace", "implicit reasoning", "latent reasoning", "test-time compute"],
-    "Faithfulness": ["faithful", "unfaithful", "self-explanation", "introspection", "self-knowledge"],
-    "Persona and behavior": ["persona", "personality", "sycophancy", "sycophantic", "theory of mind", "psychology", "deception", "self-preservation"],
-    "Alignment and evals": ["ai alignment", "llm alignment", "value alignment", "reward hacking", "agent benchmark", "red teaming", "misalignment", "ai safety"],
+    "Theory of mind": ["theory of mind", "false belief", "false-belief", "mental state", "perspective-taking", "perspective taking", "social cognition", "social reasoning", "belief tracking"],
+    "Personality and persona": ["personality", "big five", "big-five", "persona", "role-play", "roleplay", "psychometric", "character consistency", "trait"],
+    "Emotion and empathy": ["emotion", "emotional", "empathy", "empathetic", "affective"],
+    "Cognitive biases": ["cognitive bias", "anchoring", "framing effect", "heuristics and biases", "human-like cognition", "cognitive science", "cognitive psychology", "dual-process"],
+    "Machine psychology": ["machine psychology", "psychology of", "psychological", "psychologist", "human subjects", "behavioral experiment", "cognitive profile"],
+    "Self-knowledge": ["introspection", "introspective", "self-awareness", "self-knowledge", "metacognition", "metacognitive", "self-report", "self-model", "situational awareness"],
+    "Sycophancy and deception": ["sycophancy", "sycophantic", "deception", "deceptive", "manipulation", "persuasion", "self-preservation", "scheming", "sandbagging"],
+    "Morality and values": ["moral", "morality", "value alignment", "human values", "ethical judgment"],
+    "Agents in society": ["agent society", "social simulation", "generative agents", "multi-agent", "emergent behavior", "cooperation", "social dilemma"],
+    "Human-AI interaction": ["anthropomorph", "trust in ai", "human-ai interaction", "parasocial", "user wellbeing", "mental health"],
+    "Reasoning (tiebreak)": ["chain-of-thought", "chain of thought", "faithful", "implicit reasoning", "latent reasoning"],
+    "Agents (tiebreak)": ["llm agent", "language agent", "agentic"],
 }
+TIEBREAK = {"Reasoning (tiebreak)", "Agents (tiebreak)"}
+
+# Narrow the arXiv request to papers that mention at least one theme.
+QUERY_TERMS = [
+    "theory of mind", "personality", "persona", "psychology", "psychological", "emotion", "empathy",
+    "cognitive bias", "introspection", "metacognition", "self-awareness", "sycophancy", "deception",
+    "manipulation", "moral", "social simulation", "anthropomorphism", "social cognition",
+]
+CATS = ["cs.CL", "cs.AI", "cs.HC", "cs.CY", "cs.MA", "cs.LG"]
 
 ATOM = {"a": "http://www.w3.org/2005/Atom"}
 
 
-def fetch(n: int = 200) -> list[dict]:
-    query = "cat:cs.CL OR cat:cs.AI OR cat:cs.LG OR cat:cs.MA"
+def fetch(n: int = 300) -> list[dict]:
+    cats = " OR ".join(f"cat:{c}" for c in CATS)
+    terms = " OR ".join(f'abs:"{t}"' if " " in t else f"abs:{t}" for t in QUERY_TERMS)
+    query = f"({cats}) AND ({terms})"
     url = "http://export.arxiv.org/api/query?" + urllib.parse.urlencode(
         {"search_query": query, "sortBy": "submittedDate", "sortOrder": "descending", "max_results": n}
     )
-    req = urllib.request.Request(url, headers={"User-Agent": "agent-papers-daily/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "agent-papers-daily/2.0"})
     with urllib.request.urlopen(req, timeout=60) as r:
         root = ET.fromstring(r.read())
     papers = []
@@ -70,8 +92,9 @@ def fetch(n: int = 200) -> list[dict]:
     return papers
 
 
-# A paper must be about language models or agents at all before topics count.
-GATE = ("language model", "llm", "agent", "transformer", "chain-of-thought")
+# A paper must be about language models or AI agents before topics count.
+GATE = ("language model", "llm", "gpt", "chatbot", "generative agent", "foundation model",
+        "ai assistant", "conversational agent", "ai agent", "language agent", "ai system")
 
 
 def score(p: dict) -> tuple[int, list[str]]:
@@ -80,38 +103,39 @@ def score(p: dict) -> tuple[int, list[str]]:
         return 0, []
     total, hit = 0, []
     for topic, phrases in TOPICS.items():
-        s = sum(2 for ph in phrases if ph in title) + sum(1 for ph in phrases if ph in abstract)
-        if s:
+        s = sum(3 for ph in phrases if ph in title) + sum(1 for ph in phrases if ph in abstract)
+        if not s:
+            continue
+        if topic in TIEBREAK:
+            total += 1
+        else:
             total += s
-            hit.append(topic)
-    return total, hit
+            hit.append((s, topic))
+    hit.sort(key=lambda t: -t[0])  # strongest topic first
+    return (total, [t for _, t in hit]) if hit else (0, [])
 
 
-def first_sentence(text: str) -> str:
-    m = re.match(r"(.+?[.!?])\s", text + " ")
-    return (m.group(1) if m else text)[:300]
+def sentences(text: str) -> list[str]:
+    return [x.strip() for x in re.split(r"(?<=[.!?])\s+(?=[A-Z(])", text) if x.strip()]
 
 
-def ollama_line(p: dict) -> str | None:
-    """One plain sentence from a local Ollama model, if one is available."""
-    model = os.environ.get("OLLAMA_MODEL")
-    if not model:
-        return None
-    body = json.dumps(
-        {
-            "model": model,
-            "prompt": "In one plain English sentence under 30 words, say what this paper finds.\n\n"
-            f"Title: {p['title']}\nAbstract: {p['abstract']}",
-            "stream": False,
-        }
-    ).encode()
-    try:
-        req = urllib.request.Request("http://localhost:11434/api/generate", data=body, headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=120) as r:
-            line = json.loads(r.read())["response"].strip().split("\n")[0]
-        return line or None
-    except Exception:
-        return None
+FINDING = re.compile(
+    r"\b(we (find|show|observe|demonstrate|reveal|uncover)|results (show|reveal|indicate|suggest)|"
+    r"(our|these) (findings|results|experiments|analyses)|reveals?|shows? that|find that|suggest(s)? that)\b",
+    re.I,
+)
+
+
+def summarize(p: dict) -> tuple[str, str]:
+    """The abstract's opening sentence and the sentence that states the main finding."""
+    sents = sentences(p["abstract"]) or [p["abstract"]]
+    opening = sents[0]
+    finding = next((x for x in sents[1:] if FINDING.search(x)), sents[-1] if len(sents) > 1 else "")
+    return clip(opening), clip(finding)
+
+
+def clip(text: str, n: int = 450) -> str:
+    return text if len(text) <= n else text[:n].rsplit(" ", 1)[0] + "..."
 
 
 def authors(names: list[str]) -> str:
@@ -119,16 +143,18 @@ def authors(names: list[str]) -> str:
 
 
 def render(day: str, picks: list[dict]) -> str:
-    out = [f"# {day}", "", f"{len(picks)} new papers on LLM agents, reasoning and AI behavior.", ""]
+    out = [f"# {day}", "", f"{len(picks)} new papers on AI psychology.", ""]
     for i, p in enumerate(picks, 1):
         out += [
             f"## {i}. [{p['title']}](https://arxiv.org/abs/{p['id']})",
             "",
             f"{authors(p['authors'])} · {p['published']} · {', '.join(p['topics'])}",
             "",
-            f"> {p['summary']}",
+            f"**Question:** {p['opening']}",
             "",
         ]
+        if p["finding"]:
+            out += [f"**Finding:** {p['finding']}", ""]
     return "\n".join(out)
 
 
@@ -178,10 +204,17 @@ def main() -> None:
         if s:
             ranked.append((s, p, topics))
     ranked.sort(key=lambda t: -t[0])
-    picks = []
-    for _, p, topics in ranked[:PER_DAY]:
+    # Keep the day varied: at most two papers led by the same topic.
+    picks, led = [], {}
+    for _, p, topics in ranked:
+        if len(picks) == PER_DAY:
+            break
+        lead = topics[0]
+        if led.get(lead, 0) >= 2:
+            continue
+        led[lead] = led.get(lead, 0) + 1
         p["topics"] = topics
-        p["summary"] = ollama_line(p) or first_sentence(p["abstract"])
+        p["opening"], p["finding"] = summarize(p)
         picks.append(p)
 
     if not picks:

@@ -1,6 +1,8 @@
 # Agent Papers Daily
 
-Every morning this repository picks the five newest arXiv papers most relevant to **LLM agents, reasoning, chain-of-thought faithfulness, multi-agent systems, and AI personas and behavior**, and files them as a short digest. It is my reading list for research on how language-model agents think and behave, kept in the open so others in the area can use it too.
+Every morning this repository picks the five newest arXiv papers on **AI psychology**: studying language models and agents the way psychology studies people. That covers theory of mind, personality and personas, emotion and empathy, cognitive biases, self-knowledge and introspection, sycophancy and deception, moral judgment, and how agents behave in groups. It is the reading list for my PhD research on the psychology of agentic AI, kept in the open so others in the area can use it too.
+
+Each entry gives the paper's opening question and the sentence from its abstract that states the main finding, so you can skim a day in a minute.
 
 The digest is built automatically by [`digest.py`](digest.py), which runs once a day on my own machine. I read from it and add notes to my research.
 
@@ -20,7 +22,7 @@ The digest is built automatically by [`digest.py`](digest.py), which runs once a
 
 ## How papers are picked
 
-`digest.py` asks the arXiv API for the newest papers in cs.CL, cs.AI, cs.LG and cs.MA, scores each one against six topics (LLM agents, multi-agent, reasoning, faithfulness, persona and behavior, alignment and evals), and keeps the top five not already listed. A title match counts double. Edit `TOPICS` to follow a different area.
+`digest.py` asks the arXiv API for the newest papers in cs.CL, cs.AI, cs.HC, cs.CY, cs.MA and cs.LG whose abstracts mention a psychology theme. A paper must be about language models or AI agents to count. Each one is scored against ten topics (theory of mind, personality and persona, emotion and empathy, cognitive biases, machine psychology, self-knowledge, sycophancy and deception, morality and values, agents in society, human-AI interaction), with title matches counting triple. The top five not already listed are kept, with at most two led by the same topic so each day stays varied. Edit `TOPICS` to follow a different area.
 
 ## Run your own
 
@@ -31,9 +33,8 @@ python3 digest.py --dry-run   # print today's picks, change nothing
 python3 digest.py             # write, commit and push today's digest
 ```
 
-It needs only Python 3.9+. Two optional extras:
+It needs only Python 3.9+ and no language model. One optional extra:
 
-- **One-line summaries:** run [Ollama](https://ollama.com) locally and set `OLLAMA_MODEL` (for example `qwen2.5:3b`). Without it, the digest uses each abstract's first sentence.
 - **Phone confirmation:** put `TELEGRAM_BOT_TOKEN=...` and `TELEGRAM_CHAT_ID=...` in `~/.config/agent-papers-daily/telegram.env`. That file lives outside the repository and is never committed.
 
 To run it every day on a Mac, load [`launchd/com.asser.agentpapers.plist`](launchd/com.asser.agentpapers.plist) after editing its paths.
