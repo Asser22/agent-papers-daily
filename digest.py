@@ -152,9 +152,10 @@ def render(day: str, picks: list[dict]) -> str:
             "",
             f"{authors(p['authors'])} · {p['published']} · {', '.join(p['topics'])}",
             "",
-            f"**Question:** {p['opening']}",
-            "",
         ]
+        if not p.get("described", True):
+            continue
+        out += [f"**Question:** {p['opening']}", ""]
         if p["finding"]:
             out += [f"**Finding:** {p['finding']}", ""]
     return "\n".join(out)
@@ -231,20 +232,27 @@ def main() -> None:
         print(text)
         return
 
-    # One commit per paper: the day's file grows by one entry each time.
+    # Two commits per paper: first the entry (title, authors, link), then its
+    # summary (the question it asks and what it found).
     target.parent.mkdir(parents=True, exist_ok=True)
     days = len(list((ROOT / "papers").rglob("*.md"))) + 1
-    for i in range(1, len(picks) + 1):
-        target.write_text(render(day, picks[:i]) + "\n")
-        seen.add(picks[i - 1]["id"])
-        SEEN.write_text(json.dumps(sorted(seen), indent=0) + "\n")
-        update_readme(day, picks[:i], days, len(seen))
-        git("add", "-A")
-        git("commit", "--quiet", "-m", f"{day}: add {picks[i - 1]['title'][:90]}")
+    commits = 0
+    for i, paper in enumerate(picks, 1):
+        short = paper["title"] if len(paper["title"]) <= 80 else paper["title"][:80].rsplit(" ", 1)[0] + "..."
+        for described, msg in ((False, f"{day}: add {short}"), (True, f"{day}: summarize {short}")):
+            paper["described"] = described
+            target.write_text(render(day, picks[:i]) + "\n")
+            if not described:
+                seen.add(paper["id"])
+                SEEN.write_text(json.dumps(sorted(seen), indent=0) + "\n")
+                update_readme(day, picks[:i], days, len(seen))
+            git("add", "-A")
+            git("commit", "--quiet", "-m", msg)
+            commits += 1
     git("push", "--quiet")
     sha = git("rev-parse", "--short", "HEAD")
 
-    lines = [f"✅ agent-papers-daily {day}: {len(picks)} papers, {len(picks)} commits pushed ({sha})"]
+    lines = [f"✅ agent-papers-daily {day}: {len(picks)} papers, {commits} commits pushed ({sha})"]
     lines += [f"• {p['title']}" for p in picks]
     lines += [f"{REPO_URL}/blob/main/papers/{day[:4]}/{day}.md"]
     telegram("\n".join(lines))
