@@ -185,6 +185,31 @@ def telegram(text: str) -> None:
     urllib.request.urlopen(f"https://api.telegram.org/bot{env['TELEGRAM_BOT_TOKEN']}/sendMessage", data=data, timeout=30)
 
 
+def publish(day: str, branch: str, papers: int, commits: int) -> None:
+    """Open a pull request for the day's branch and merge it, keeping every commit.
+
+    Falls back to pushing straight to main if the GitHub CLI is unavailable.
+    """
+    try:
+        git("push", "--quiet", "-u", "origin", branch)
+        gh = ["gh", "--repo", "Asser22/agent-papers-daily"]
+        body = f"{papers} new AI psychology papers, {commits} commits. Opened and merged by digest.py."
+        subprocess.run([*gh[:1], "pr", "create", *gh[1:], "--base", "main", "--head", branch,
+                        "--title", f"Digest for {day}", "--body", body],
+                       cwd=ROOT, check=True, capture_output=True, text=True)
+        subprocess.run([*gh[:1], "pr", "merge", *gh[1:], branch, "--merge", "--delete-branch"],
+                       cwd=ROOT, check=True, capture_output=True, text=True)
+        git("checkout", "--quiet", "main")
+        git("pull", "--quiet", "--ff-only")
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        git("checkout", "--quiet", "main")
+        git("merge", "--quiet", "--ff-only", branch)
+        git("push", "--quiet")
+        subprocess.run(["git", "push", "--quiet", "origin", "--delete", branch], cwd=ROOT, capture_output=True)
+    finally:
+        subprocess.run(["git", "branch", "-D", branch], cwd=ROOT, capture_output=True)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
@@ -235,6 +260,8 @@ def main() -> None:
     # Two commits per paper: first the entry (title, authors, link), then its
     # summary (the question it asks and what it found).
     target.parent.mkdir(parents=True, exist_ok=True)
+    branch = f"digest/{day}"
+    git("checkout", "--quiet", "-B", branch)
     days = len(list((ROOT / "papers").rglob("*.md"))) + 1
     commits = 0
     for i, paper in enumerate(picks, 1):
@@ -249,8 +276,8 @@ def main() -> None:
             git("add", "-A")
             git("commit", "--quiet", "-m", msg)
             commits += 1
-    git("push", "--quiet")
     sha = git("rev-parse", "--short", "HEAD")
+    publish(day, branch, len(picks), commits)
 
     lines = [f"✅ agent-papers-daily {day}: {len(picks)} papers, {commits} commits pushed ({sha})"]
     lines += [f"• {p['title']}" for p in picks]
