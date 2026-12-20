@@ -7,7 +7,15 @@ The digest is built automatically by [`digest.py`](digest.py), which runs once a
 ## Latest
 
 <!-- latest:start -->
-The first digest appears after the first run.
+**2026-12-20** ([full digest](papers/2026/2026-12-20.md))
+
+- [CRISP: Validity Criteria for Intervention-Based Chain-of-Thought Faithfulness](https://arxiv.org/abs/2612.29399). Reasoning, Faithfulness
+- [Mitigating Early-Turn Credit Failure in Agentic RL via Rollout-Free Reattribution](https://arxiv.org/abs/2612.28717). LLM agents
+- [CuVerFlo: An Agentic Harness for Generating Formally Verified Rust CUDA Kernels](https://arxiv.org/abs/2612.29125). LLM agents, Alignment and evals
+- [Agentic Behavioral Perception with SubtleLens: Evolving Harnesses for Nonverbal Shifts in Dyadic Interaction](https://arxiv.org/abs/2612.29005). LLM agents, Persona and behavior
+- [Lossless but Meaningless: A Diagnostic for Latent Communication in Multi-Agent LLMs](https://arxiv.org/abs/2612.28783). Multi-agent, Reasoning
+
+5 papers across 1 days so far. [Browse the archive](papers/).
 <!-- latest:end -->
 
 ## How papers are picked
