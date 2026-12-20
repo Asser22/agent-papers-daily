@@ -165,6 +165,8 @@ def main() -> None:
     target = ROOT / "papers" / day[:4] / f"{day}.md"
     seen = set(json.loads(SEEN.read_text())) if SEEN.exists() else set()
 
+    if not args.dry_run:
+        git("pull", "--rebase", "--autostash", "--quiet")
     if target.exists() and not args.dry_run:
         print(f"{day} already done")
         return
@@ -199,7 +201,6 @@ def main() -> None:
     days = sorted((ROOT / "papers").rglob("*.md"))
     update_readme(day, picks, len(days), len(seen))
 
-    git("pull", "--rebase", "--quiet")
     git("add", "-A")
     git("commit", "--quiet", "-m", f"Digest for {day}: {len(picks)} papers")
     git("push", "--quiet")
