@@ -16,8 +16,9 @@ The digest is built automatically by [`digest.py`](digest.py), which runs once a
 - [Can Multimodal Large Language Models Empathize with You? A Physiology-Oriented, Privacy-Preserving Benchmark for Empathy Accuracy](https://arxiv.org/abs/2612.19234). Emotion and empathy, Theory of mind, Machine psychology
 - [TutorStress: Stress-Testing LLM Teachers' Instructional Competence, Emotional Support, and Professional Boundaries with Dynamic At-Risk Students](https://arxiv.org/abs/2612.19753). Emotion and empathy, Personality and persona
 - [Thinking Slow about Ethics: Theory of Mind and the Limits of Neural Moral Reasoning](https://arxiv.org/abs/2612.31018). Theory of mind, Morality and values
+- [Scaling Relationships and Family Resemblance Effects in LLMs Across Self-Knowledge and Self-Regarding Disposition Metrics](https://arxiv.org/abs/2612.29685). Self-knowledge, Personality and persona, Sycophancy and deception
 
-10 papers across 2 days so far. [Browse the archive](papers/).
+11 papers across 2 days so far. [Browse the archive](papers/).
 <!-- latest:end -->
 
 ## How papers are picked
