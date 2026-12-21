@@ -13,8 +13,9 @@ The digest is built automatically by [`digest.py`](digest.py), which runs once a
 
 - [Language Differences in Large Language Model Responses to Personality Assessment using Situational Judgment Tests: Evidence for partial cross-language consistency of ChatGPT using a Situational Judgement Test (SJT) to measure personality](https://arxiv.org/abs/2612.30924). Personality and persona, Machine psychology, Self-knowledge
 - [Parametric Humans: A Psychologically Grounded Model of Human Personalities for Large Language Models](https://arxiv.org/abs/2612.19303). Personality and persona, Machine psychology, Emotion and empathy
+- [Can Multimodal Large Language Models Empathize with You? A Physiology-Oriented, Privacy-Preserving Benchmark for Empathy Accuracy](https://arxiv.org/abs/2612.19234). Emotion and empathy, Theory of mind, Machine psychology
 
-7 papers across 2 days so far. [Browse the archive](papers/).
+8 papers across 2 days so far. [Browse the archive](papers/).
 <!-- latest:end -->
 
 ## How papers are picked
