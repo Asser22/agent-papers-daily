@@ -24,7 +24,7 @@ The digest is built automatically by [`digest.py`](digest.py), which runs once a
 
 ## How papers are picked
 
-`digest.py` asks the arXiv API for the newest papers in cs.CL, cs.AI, cs.HC, cs.CY, cs.MA and cs.LG whose abstracts mention a psychology theme. A paper must be about language models or AI agents to count. Each one is scored against ten topics (theory of mind, personality and persona, emotion and empathy, cognitive biases, machine psychology, self-knowledge, sycophancy and deception, morality and values, agents in society, human-AI interaction), with title matches counting triple. Each day takes a random number of the top papers not already listed, from three to nine, with at most two led by the same topic so the day stays varied. Each paper goes in as two commits: one adds the entry, the next adds its question and finding. The day's commits are opened as a pull request and merged, so every digest has a reviewable record. Edit `TOPICS` to follow a different area.
+`digest.py` asks the arXiv API for the newest papers in cs.CL, cs.AI, cs.HC, cs.CY, cs.MA and cs.LG whose abstracts mention a psychology theme. A paper must be about language models or AI agents to count. Each one is scored against ten topics (theory of mind, personality and persona, emotion and empathy, cognitive biases, machine psychology, self-knowledge, sycophancy and deception, morality and values, agents in society, human-AI interaction), with title matches counting triple. Each day lists up to six of the top papers not already listed, with at most two led by the same topic so the day stays varied. The day's digest is one commit, opened as a pull request and merged, so every digest has a reviewable record. Edit `TOPICS` to follow a different area.
 
 ## Run your own
 

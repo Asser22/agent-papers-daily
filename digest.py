@@ -23,7 +23,6 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
-import random
 import re
 import subprocess
 import sys
@@ -36,8 +35,8 @@ ROOT = Path(__file__).resolve().parent
 SEEN = ROOT / "seen.json"
 CONFIG = Path.home() / ".config" / "agent-papers-daily" / "telegram.env"
 REPO_URL = "https://github.com/Asser22/agent-papers-daily"
-# Papers per day, picked at random in this range. Each paper is its own commit.
-PER_DAY = (3, 9)
+# The most papers listed in one day: the top-scoring ones, never padded.
+MAX_PER_DAY = 6
 
 # Topic -> phrases. A paper's score is the number of phrase hits, weighted by
 # where the phrase appears (title counts triple). Psychology topics come first
@@ -232,7 +231,6 @@ def main() -> None:
         if s:
             ranked.append((s, p, topics))
     ranked.sort(key=lambda t: -t[0])
-    want = random.randint(*PER_DAY)
     # Keep the day varied: at most two papers led by the same topic, relaxed
     # only if that leaves the day short.
     picks, led, spare = [], {}, []
@@ -243,7 +241,7 @@ def main() -> None:
             continue
         led[topics[0]] = led.get(topics[0], 0) + 1
         picks.append(p)
-    picks = (picks + spare)[:want]
+    picks = (picks + spare)[:MAX_PER_DAY]
     for p in picks:
         p["opening"], p["finding"] = summarize(p)
 
@@ -257,25 +255,21 @@ def main() -> None:
         print(text)
         return
 
-    # Two commits per paper: first the entry (title, authors, link), then its
-    # summary (the question it asks and what it found).
+    # One commit for the whole day.
     target.parent.mkdir(parents=True, exist_ok=True)
     branch = f"digest/{day}"
     git("checkout", "--quiet", "-B", branch)
     days = len(list((ROOT / "papers").rglob("*.md"))) + 1
-    commits = 0
-    for i, paper in enumerate(picks, 1):
-        short = paper["title"] if len(paper["title"]) <= 80 else paper["title"][:80].rsplit(" ", 1)[0] + "..."
-        for described, msg in ((False, f"{day}: add {short}"), (True, f"{day}: summarize {short}")):
-            paper["described"] = described
-            target.write_text(render(day, picks[:i]) + "\n")
-            if not described:
-                seen.add(paper["id"])
-                SEEN.write_text(json.dumps(sorted(seen), indent=0) + "\n")
-                update_readme(day, picks[:i], days, len(seen))
-            git("add", "-A")
-            git("commit", "--quiet", "-m", msg)
-            commits += 1
+    for paper in picks:
+        paper["described"] = True
+        seen.add(paper["id"])
+    target.write_text(text + "\n")
+    SEEN.write_text(json.dumps(sorted(seen), indent=0) + "\n")
+    update_readme(day, picks, days, len(seen))
+    git("add", "-A")
+    noun = "paper" if len(picks) == 1 else "papers"
+    git("commit", "--quiet", "-m", f"Digest for {day}: {len(picks)} {noun}")
+    commits = 1
     sha = git("rev-parse", "--short", "HEAD")
     publish(day, branch, len(picks), commits)
 
