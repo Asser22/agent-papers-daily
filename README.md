@@ -12,8 +12,9 @@ The digest is built automatically by [`digest.py`](digest.py), which runs once a
 **2026-12-21** ([full digest](papers/2026/2026-12-21.md))
 
 - [Language Differences in Large Language Model Responses to Personality Assessment using Situational Judgment Tests: Evidence for partial cross-language consistency of ChatGPT using a Situational Judgement Test (SJT) to measure personality](https://arxiv.org/abs/2612.30924). Personality and persona, Machine psychology, Self-knowledge
+- [Parametric Humans: A Psychologically Grounded Model of Human Personalities for Large Language Models](https://arxiv.org/abs/2612.19303). Personality and persona, Machine psychology, Emotion and empathy
 
-6 papers across 2 days so far. [Browse the archive](papers/).
+7 papers across 2 days so far. [Browse the archive](papers/).
 <!-- latest:end -->
 
 ## How papers are picked
