@@ -9,15 +9,17 @@ The digest is built automatically by [`digest.py`](digest.py), which runs once a
 ## Latest
 
 <!-- latest:start -->
-**2026-12-20** ([full digest](papers/2026/2026-12-20.md))
+**2026-12-21** ([full digest](papers/2026/2026-12-21.md))
 
-- [CRISP: Validity Criteria for Intervention-Based Chain-of-Thought Faithfulness](https://arxiv.org/abs/2612.29399). Reasoning, Faithfulness
-- [Mitigating Early-Turn Credit Failure in Agentic RL via Rollout-Free Reattribution](https://arxiv.org/abs/2612.28717). LLM agents
-- [CuVerFlo: An Agentic Harness for Generating Formally Verified Rust CUDA Kernels](https://arxiv.org/abs/2612.29125). LLM agents, Alignment and evals
-- [Agentic Behavioral Perception with SubtleLens: Evolving Harnesses for Nonverbal Shifts in Dyadic Interaction](https://arxiv.org/abs/2612.29005). LLM agents, Persona and behavior
-- [Lossless but Meaningless: A Diagnostic for Latent Communication in Multi-Agent LLMs](https://arxiv.org/abs/2612.28783). Multi-agent, Reasoning
+- [Language Differences in Large Language Model Responses to Personality Assessment using Situational Judgment Tests: Evidence for partial cross-language consistency of ChatGPT using a Situational Judgement Test (SJT) to measure personality](https://arxiv.org/abs/2612.30924). Personality and persona, Machine psychology, Self-knowledge
+- [Parametric Humans: A Psychologically Grounded Model of Human Personalities for Large Language Models](https://arxiv.org/abs/2612.19303). Personality and persona, Machine psychology, Emotion and empathy
+- [Can Multimodal Large Language Models Empathize with You? A Physiology-Oriented, Privacy-Preserving Benchmark for Empathy Accuracy](https://arxiv.org/abs/2612.19234). Emotion and empathy, Theory of mind, Machine psychology
+- [TutorStress: Stress-Testing LLM Teachers' Instructional Competence, Emotional Support, and Professional Boundaries with Dynamic At-Risk Students](https://arxiv.org/abs/2612.19753). Emotion and empathy, Personality and persona
+- [Thinking Slow about Ethics: Theory of Mind and the Limits of Neural Moral Reasoning](https://arxiv.org/abs/2612.31018). Theory of mind, Morality and values
+- [Scaling Relationships and Family Resemblance Effects in LLMs Across Self-Knowledge and Self-Regarding Disposition Metrics](https://arxiv.org/abs/2612.29685). Self-knowledge, Personality and persona, Sycophancy and deception
+- [Across Six Countries, Many People Feel Understood by AI, Even Though It Misjudges Their Moral Values](https://arxiv.org/abs/2612.29329). Morality and values, Personality and persona
 
-5 papers across 1 days so far. [Browse the archive](papers/).
+12 papers across 2 days so far. [Browse the archive](papers/).
 <!-- latest:end -->
 
 ## How papers are picked
