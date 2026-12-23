@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Daily digest of new arXiv papers on AI psychology.
+"""Daily digests of new arXiv papers on AI psychology, LLM agents, reasoning and RL.
+
+AI psychology is the main digest. The three areas in AREAS get their own page
+and commit on days they have new papers.
 
 AI psychology here means studying language models and agents the way
 psychology studies people: theory of mind, personality and personas,
@@ -26,6 +29,7 @@ import json
 import re
 import subprocess
 import sys
+import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -63,14 +67,60 @@ QUERY_TERMS = [
     "cognitive bias", "introspection", "metacognition", "self-awareness", "sycophancy", "deception",
     "manipulation", "moral", "social simulation", "anthropomorphism", "social cognition",
 ]
+# The other areas I work in. Each has its own topics, query and folder under papers/.
+AREAS = {
+    "llm-agents": {
+        "name": "LLM agents",
+        "query": ["LLM agent", "LLM agents", "language agents", "agentic", "tool use", "tool calling",
+                  "computer use", "web agents", "agent memory"],
+        "topics": {
+            "Tool use": ["tool use", "tool-use", "tool calling", "function calling", "tool learning", "api call"],
+            "Planning": ["planning", "planner", "task decomposition", "long-horizon"],
+            "Memory": ["agent memory", "episodic memory", "long-term memory", "memory management"],
+            "Web and computer use": ["web agent", "computer use", "computer-use", "gui agent", "browser agent"],
+            "Multi-agent systems": ["multi-agent", "agent collaboration", "orchestration"],
+            "Coding agents": ["coding agent", "software engineering agent", "swe-bench", "code agent"],
+            "Agent evaluation": ["agent benchmark", "agent evaluation", "evaluating agents", "agentic benchmark"],
+            "Agent safety": ["prompt injection", "agent safety", "agent security", "guardrail"],
+        },
+    },
+    "reasoning": {
+        "name": "reasoning in language models",
+        "query": ["chain-of-thought", "chain of thought", "reasoning models", "latent reasoning",
+                  "test-time compute", "mathematical reasoning", "reasoning traces"],
+        "topics": {
+            "Chain-of-thought": ["chain-of-thought", "chain of thought", "reasoning trace", "reasoning chain"],
+            "Faithfulness": ["faithful", "unfaithful", "post-hoc", "rationaliz"],
+            "Latent reasoning": ["latent reasoning", "implicit reasoning", "continuous thought"],
+            "Test-time compute": ["test-time", "inference-time", "self-consistency", "best-of-n"],
+            "Efficient reasoning": ["overthinking", "token budget", "reasoning length", "early exit", "distill"],
+            "Math and logic": ["mathematical reasoning", "math reasoning", "theorem prov", "logical reasoning"],
+            "Verification": ["process reward", "verifier", "self-correction", "self-verification"],
+        },
+    },
+    "reinforcement-learning": {
+        "name": "reinforcement learning for language models",
+        "query": ["RLHF", "GRPO", "reward model", "reward hacking", "preference optimization",
+                  "reinforcement learning from human feedback", "RLVR"],
+        "topics": {
+            "Preference optimization": ["preference optimization", "dpo", "rlhf", "human feedback"],
+            "Policy optimization": ["grpo", "ppo", "policy gradient", "policy optimization"],
+            "Reward models": ["reward model", "reward modeling", "reward function"],
+            "Reward hacking": ["reward hacking", "specification gaming", "overoptimization", "over-optimization"],
+            "RL for reasoning": ["rlvr", "verifiable reward", "rl for reasoning"],
+            "RL for agents": ["agentic rl", "agentic reinforcement learning", "multi-turn rl"],
+            "Exploration and stability": ["exploration", "entropy collapse", "off-policy"],
+        },
+    },
+}
 CATS = ["cs.CL", "cs.AI", "cs.HC", "cs.CY", "cs.MA", "cs.LG"]
 
 ATOM = {"a": "http://www.w3.org/2005/Atom"}
 
 
-def fetch(n: int = 300) -> list[dict]:
+def fetch(query_terms: list[str] = QUERY_TERMS, n: int = 300) -> list[dict]:
     cats = " OR ".join(f"cat:{c}" for c in CATS)
-    terms = " OR ".join(f'abs:"{t}"' if " " in t else f"abs:{t}" for t in QUERY_TERMS)
+    terms = " OR ".join(f'abs:"{t}"' if " " in t else f"abs:{t}" for t in query_terms)
     query = f"({cats}) AND ({terms})"
     url = "http://export.arxiv.org/api/query?" + urllib.parse.urlencode(
         {"search_query": query, "sortBy": "submittedDate", "sortOrder": "descending", "max_results": n}
@@ -98,12 +148,12 @@ GATE = ("language model", "llm", "gpt", "chatbot", "generative agent", "foundati
         "ai assistant", "conversational agent", "ai agent", "language agent", "ai system")
 
 
-def score(p: dict) -> tuple[int, list[str]]:
+def score(p: dict, topics: dict = TOPICS) -> tuple[int, list[str]]:
     title, abstract = p["title"].lower(), p["abstract"].lower()
     if not any(g in title or g in abstract for g in GATE):
         return 0, []
     total, hit = 0, []
-    for topic, phrases in TOPICS.items():
+    for topic, phrases in topics.items():
         s = sum(3 for ph in phrases if ph in title) + sum(1 for ph in phrases if ph in abstract)
         if not s:
             continue
@@ -143,8 +193,33 @@ def authors(names: list[str]) -> str:
     return ", ".join(names[:4]) + (" et al." if len(names) > 4 else "")
 
 
-def render(day: str, picks: list[dict]) -> str:
-    out = [f"# {day}", "", f"{len(picks)} new papers on AI psychology.", ""]
+def choose(papers: list[dict], seen: set[str], topics: dict = TOPICS) -> list[dict]:
+    """The best unseen papers, at most two led by the same topic unless the day is short."""
+    ranked = []
+    for p in papers:
+        if p["id"] in seen:
+            continue
+        s, hit = score(p, topics)
+        if s:
+            ranked.append((s, p, hit))
+    ranked.sort(key=lambda t: -t[0])
+    picks, led, spare = [], {}, []
+    for _, p, hit in ranked:
+        p["topics"] = hit
+        if led.get(hit[0], 0) >= 2:
+            spare.append(p)
+            continue
+        led[hit[0]] = led.get(hit[0], 0) + 1
+        picks.append(p)
+    picks = (picks + spare)[:MAX_PER_DAY]
+    for p in picks:
+        p["opening"], p["finding"] = summarize(p)
+    return picks
+
+
+def render(day: str, picks: list[dict], subject: str = "AI psychology") -> str:
+    noun = "paper" if len(picks) == 1 else "papers"
+    out = [f"# {day}", "", f"{len(picks)} new {noun} on {subject}.", ""]
     for i, p in enumerate(picks, 1):
         out += [
             f"## {i}. [{p['title']}](https://arxiv.org/abs/{p['id']})",
@@ -166,7 +241,22 @@ def update_readme(day: str, picks: list[dict], total_days: int, total_papers: in
     latest += [f"- [{p['title']}](https://arxiv.org/abs/{p['id']}). {', '.join(p['topics'])}" for p in picks]
     latest += ["", f"{total_papers} papers across {total_days} days so far. [Browse the archive](papers/)."]
     block = "<!-- latest:start -->\n" + "\n".join(latest) + "\n<!-- latest:end -->"
-    readme = re.sub(r"<!-- latest:start -->.*<!-- latest:end -->", block, readme, flags=re.S)
+    readme = re.sub(r"<!-- latest:start -->.*<!-- latest:end -->", lambda _: block, readme, flags=re.S)
+    (ROOT / "README.md").write_text(readme)
+
+
+def update_areas() -> None:
+    """Refresh the README list of the newest page in each extra area."""
+    readme = (ROOT / "README.md").read_text()
+    lines = []
+    for slug, area in AREAS.items():
+        pages = sorted((ROOT / "papers" / slug).rglob("*.md"))
+        if pages:
+            page = pages[-1]
+            name = area["name"][0].upper() + area["name"][1:]
+            lines.append(f"- {name}: [{page.stem}]({page.relative_to(ROOT)}), [all days](papers/{slug}/)")
+    block = "<!-- areas:start -->\n" + "\n".join(lines) + "\n<!-- areas:end -->"
+    readme = re.sub(r"<!-- areas:start -->.*<!-- areas:end -->", lambda _: block, readme, flags=re.S)
     (ROOT / "README.md").write_text(readme)
 
 
@@ -192,7 +282,7 @@ def publish(day: str, branch: str, papers: int, commits: int) -> None:
     try:
         git("push", "--quiet", "-u", "origin", branch)
         gh = ["gh", "--repo", "Asser22/agent-papers-daily"]
-        body = f"{papers} new AI psychology papers, {commits} commits. Opened and merged by digest.py."
+        body = f"{papers} new papers in {commits} digest(s). Opened and merged by digest.py."
         subprocess.run([*gh[:1], "pr", "create", *gh[1:], "--base", "main", "--head", branch,
                         "--title", f"Digest for {day}", "--body", body],
                        cwd=ROOT, check=True, capture_output=True, text=True)
@@ -215,68 +305,68 @@ def main() -> None:
     args = ap.parse_args()
 
     day = dt.date.today().isoformat()
-    target = ROOT / "papers" / day[:4] / f"{day}.md"
-    seen = set(json.loads(SEEN.read_text())) if SEEN.exists() else set()
+    main_page = ROOT / "papers" / day[:4] / f"{day}.md"
 
     if not args.dry_run:
         git("pull", "--rebase", "--autostash", "--quiet")
-    if target.exists() and not args.dry_run:
+    seen = set(json.loads(SEEN.read_text())) if SEEN.exists() else set()
+
+    # Areas already written today are skipped, so a second run only fills gaps.
+    jobs = [("", "AI psychology", QUERY_TERMS, TOPICS, main_page)]
+    jobs += [(slug, a["name"], a["query"], a["topics"], ROOT / "papers" / slug / day[:4] / f"{day}.md")
+             for slug, a in AREAS.items()]
+    jobs = [j for j in jobs if args.dry_run or not j[4].exists()]
+    if not jobs:
         print(f"{day} already done")
         return
 
-    fresh = [p for p in fetch() if p["id"] not in seen]
-    ranked = []
-    for p in fresh:
-        s, topics = score(p)
-        if s:
-            ranked.append((s, p, topics))
-    ranked.sort(key=lambda t: -t[0])
-    # Keep the day varied: at most two papers led by the same topic, relaxed
-    # only if that leaves the day short.
-    picks, led, spare = [], {}, []
-    for _, p, topics in ranked:
-        p["topics"] = topics
-        if led.get(topics[0], 0) >= 2:
-            spare.append(p)
+    found = []
+    for n, (slug, name, query, topics, page) in enumerate(jobs):
+        if n:
+            time.sleep(4)  # arXiv asks for at least 3 seconds between requests
+        try:
+            papers = fetch(query)
+        except (OSError, ET.ParseError) as exc:
+            print(f"{name}: arXiv request failed ({exc}), skipped")
             continue
-        led[topics[0]] = led.get(topics[0], 0) + 1
-        picks.append(p)
-    picks = (picks + spare)[:MAX_PER_DAY]
-    for p in picks:
-        p["opening"], p["finding"] = summarize(p)
-
-    if not picks:
+        picks = choose(papers, seen, topics)
+        seen.update(p["id"] for p in picks)  # a paper is listed in one digest only
+        if picks:
+            found.append((slug, name, page, picks))
+    if args.dry_run:
+        print("\n".join(render(day, picks, name) for _, name, _, picks in found))
+        return
+    if not found:
         telegram(f"agent-papers-daily {day}: no matching papers today, nothing committed.")
         print("no matching papers")
         return
 
-    text = render(day, picks)
-    if args.dry_run:
-        print(text)
-        return
-
-    # One commit for the whole day.
-    target.parent.mkdir(parents=True, exist_ok=True)
+    # One commit per digest, all in one pull request.
     branch = f"digest/{day}"
     git("checkout", "--quiet", "-B", branch)
-    days = len(list((ROOT / "papers").rglob("*.md"))) + 1
-    for paper in picks:
-        paper["described"] = True
-        seen.add(paper["id"])
-    target.write_text(text + "\n")
-    SEEN.write_text(json.dumps(sorted(seen), indent=0) + "\n")
-    update_readme(day, picks, days, len(seen))
-    git("add", "-A")
-    noun = "paper" if len(picks) == 1 else "papers"
-    git("commit", "--quiet", "-m", f"Digest for {day}: {len(picks)} {noun}")
-    commits = 1
-    sha = git("rev-parse", "--short", "HEAD")
-    publish(day, branch, len(picks), commits)
+    listed = set(json.loads(SEEN.read_text())) if SEEN.exists() else set()
+    for slug, name, page, picks in found:
+        page.parent.mkdir(parents=True, exist_ok=True)
+        page.write_text(render(day, picks, name) + "\n")
+        listed.update(p["id"] for p in picks)
+        SEEN.write_text(json.dumps(sorted(listed), indent=0) + "\n")
+        if slug:
+            update_areas()
+        else:
+            pages = list((ROOT / "papers").glob("[0-9]*/*.md"))
+            count = sum(x.read_text().count("\n## ") for x in pages)
+            update_readme(day, picks, len(pages), count)
+        git("add", "-A")
+        noun = "paper" if len(picks) == 1 else "papers"
+        git("commit", "--quiet", "-m", f"Digest for {day}, {name}: {len(picks)} {noun}")
+    total = sum(len(picks) for *_, picks in found)
+    publish(day, branch, total, len(found))
 
-    lines = [f"✅ agent-papers-daily {day}: {len(picks)} papers, {commits} commits pushed ({sha})"]
-    lines += [f"• {p['title']}" for p in picks]
-    lines += [f"{REPO_URL}/blob/main/papers/{day[:4]}/{day}.md"]
-    telegram("\n".join(lines))
+    lines = [f"✅ agent-papers-daily {day}: {total} papers in {len(found)} digests"]
+    for slug, name, page, picks in found:
+        lines += ["", name] + [f"• {p['title']}" for p in picks]
+        lines += [f"{REPO_URL}/blob/main/{page.relative_to(ROOT)}"]
+    telegram("\n".join(lines)[:4000])
     print("\n".join(lines))
 
 
