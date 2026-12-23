@@ -24,6 +24,7 @@ The digest is built automatically by [`digest.py`](digest.py), which runs once a
 ### Other areas I follow
 
 <!-- areas:start -->
+- LLM agents: [2026-12-23](papers/llm-agents/2026/2026-12-23.md), [all days](papers/llm-agents/)
 <!-- areas:end -->
 
 ## How papers are picked
