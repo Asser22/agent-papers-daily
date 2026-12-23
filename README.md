@@ -9,16 +9,16 @@ The digest is built automatically by [`digest.py`](digest.py), which runs once a
 ## Latest
 
 <!-- latest:start -->
-**2026-12-22** ([full digest](papers/2026/2026-12-22.md))
+**2026-12-23** ([full digest](papers/2026/2026-12-23.md))
 
-- ["Should I Follow My Heart or Focus on My Career?": Identity Disclosure Shapes Sycophancy in LLM Personal Advice](https://arxiv.org/abs/2612.35209). Personality and persona, Sycophancy and deception
-- [Persona as a Construct-Indexed Basis: A Conceptual Framework and a Scoping Review for the Interpretability and Safety of Large Language Models](https://arxiv.org/abs/2612.35118). Personality and persona, Machine psychology, Sycophancy and deception
-- [Delay, Detect, or Mislead? What Cyber Deception Does to Attacks by LLM Agents](https://arxiv.org/abs/2612.32096). Sycophancy and deception, Personality and persona
-- [Betting on Truth: Shaping LLM Metacognitive Confidence through Game-Theoretic Incentives and Batch Contrast](https://arxiv.org/abs/2612.23649). Self-knowledge
-- [Multi-Agent Negotiation: Disentangling Role-Based Social Biases from Incentives in LLMs](https://arxiv.org/abs/2612.35473). Agents in society
-- [DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation](https://arxiv.org/abs/2612.35449). Sycophancy and deception
+- [Feeling Better Is Not Relating Better: Dynamic Working-Alliance Evaluation for Multi-Turn Emotional Support](https://arxiv.org/abs/2612.36246). Emotion and empathy, Personality and persona, Machine psychology
+- [EmoLongBench: Evaluating Emotional Support Across Long Conversations](https://arxiv.org/abs/2612.36213). Emotion and empathy, Personality and persona
+- [Neuro-Symbolic LLM Agents for Social Deduction Games: Belief Tracking under Deception](https://arxiv.org/abs/2612.36094). Sycophancy and deception, Theory of mind
+- [Simulating Democratic Deliberation: Representing Pluralistic Preferences through Electoral Systems in Multi-Agent LLMs](https://arxiv.org/abs/2612.37618). Agents in society, Personality and persona
+- [Language Models Weigh Reasons: Mechanistic Evidence of Moral Competence](https://arxiv.org/abs/2612.36859). Morality and values, Emotion and empathy, Sycophancy and deception
+- [KokoroChat-M$^3$: A Multimodal, Multi-Session Japanese Role-Playing Counseling Dataset with Moment-Level Client Feedback](https://arxiv.org/abs/2612.37320). Personality and persona, Machine psychology
 
-18 papers across 3 days so far. [Browse the archive](papers/).
+24 papers across 4 days so far. [Browse the archive](papers/).
 <!-- latest:end -->
 
 ## How papers are picked
