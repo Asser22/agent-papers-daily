@@ -9,24 +9,24 @@ The digest is built automatically by [`digest.py`](digest.py), which runs once a
 ## Latest
 
 <!-- latest:start -->
-**2026-12-23** ([full digest](papers/2026/2026-12-23.md))
+**2026-12-24** ([full digest](papers/2026/2026-12-24.md))
 
-- [Feeling Better Is Not Relating Better: Dynamic Working-Alliance Evaluation for Multi-Turn Emotional Support](https://arxiv.org/abs/2612.36246). Emotion and empathy, Personality and persona, Machine psychology
-- [EmoLongBench: Evaluating Emotional Support Across Long Conversations](https://arxiv.org/abs/2612.36213). Emotion and empathy, Personality and persona
-- [Neuro-Symbolic LLM Agents for Social Deduction Games: Belief Tracking under Deception](https://arxiv.org/abs/2612.36094). Sycophancy and deception, Theory of mind
-- [Simulating Democratic Deliberation: Representing Pluralistic Preferences through Electoral Systems in Multi-Agent LLMs](https://arxiv.org/abs/2612.37618). Agents in society, Personality and persona
-- [Language Models Weigh Reasons: Mechanistic Evidence of Moral Competence](https://arxiv.org/abs/2612.36859). Morality and values, Emotion and empathy, Sycophancy and deception
-- [KokoroChat-M$^3$: A Multimodal, Multi-Session Japanese Role-Playing Counseling Dataset with Moment-Level Client Feedback](https://arxiv.org/abs/2612.37320). Personality and persona, Machine psychology
+- [Distribution-Based Synthetic Responses Support Psychometric Item Pretesting](https://arxiv.org/abs/2612.29211). Personality and persona
+- [Which Clauses Reduce Cheating? Decomposing an Anti-Scheming Specification on Impossible Coding Tasks](https://arxiv.org/abs/2612.38902). Sycophancy and deception
+- [HoneyAgent: When Do Deception Tripwires Reveal Hijacked LLM Agents?](https://arxiv.org/abs/2612.36015). Sycophancy and deception
+- [RAFT-Edit: Relative-Attribute Rectified Flow for Static Speaker Trait Editing](https://arxiv.org/abs/2612.33701). Personality and persona, Sycophancy and deception
+- [Anchoring Meaning, Controlling Linguistic Realization: Healthy-Control Mixing for Wernicke-Associated Transcript Generation](https://arxiv.org/abs/2612.30779). Cognitive biases, Personality and persona
+- [When What to Model Is Unclear: Developing Social Simulations for Wicked Policy Problems](https://arxiv.org/abs/2612.30558). Agents in society
 
-24 papers across 4 days so far. [Browse the archive](papers/).
+30 papers across 5 days so far. [Browse the archive](papers/).
 <!-- latest:end -->
 
 ### Other areas I follow
 
 <!-- areas:start -->
-- LLM agents: [2026-12-23](papers/llm-agents/2026/2026-12-23.md), [all days](papers/llm-agents/)
-- Reasoning in language models: [2026-12-23](papers/reasoning/2026/2026-12-23.md), [all days](papers/reasoning/)
-- Reinforcement learning for language models: [2026-12-23](papers/reinforcement-learning/2026/2026-12-23.md), [all days](papers/reinforcement-learning/)
+- LLM agents: [2026-12-24](papers/llm-agents/2026/2026-12-24.md), [all days](papers/llm-agents/)
+- Reasoning in language models: [2026-12-24](papers/reasoning/2026/2026-12-24.md), [all days](papers/reasoning/)
+- Reinforcement learning for language models: [2026-12-24](papers/reinforcement-learning/2026/2026-12-24.md), [all days](papers/reinforcement-learning/)
 <!-- areas:end -->
 
 ## How papers are picked
