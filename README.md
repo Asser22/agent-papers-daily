@@ -9,24 +9,24 @@ The digest is built automatically by [`digest.py`](digest.py), which runs once a
 ## Latest
 
 <!-- latest:start -->
-**2026-12-24** ([full digest](papers/2026/2026-12-24.md))
+**2026-12-25** ([full digest](papers/2026/2026-12-25.md))
 
-- [Distribution-Based Synthetic Responses Support Psychometric Item Pretesting](https://arxiv.org/abs/2612.29211). Personality and persona
-- [Which Clauses Reduce Cheating? Decomposing an Anti-Scheming Specification on Impossible Coding Tasks](https://arxiv.org/abs/2612.38902). Sycophancy and deception
-- [HoneyAgent: When Do Deception Tripwires Reveal Hijacked LLM Agents?](https://arxiv.org/abs/2612.36015). Sycophancy and deception
-- [RAFT-Edit: Relative-Attribute Rectified Flow for Static Speaker Trait Editing](https://arxiv.org/abs/2612.33701). Personality and persona, Sycophancy and deception
-- [Anchoring Meaning, Controlling Linguistic Realization: Healthy-Control Mixing for Wernicke-Associated Transcript Generation](https://arxiv.org/abs/2612.30779). Cognitive biases, Personality and persona
-- [When What to Model Is Unclear: Developing Social Simulations for Wicked Policy Problems](https://arxiv.org/abs/2612.30558). Agents in society
+- [The LLM as Social Actor: Toward a Dyadic Psychology of Conversational AI](https://arxiv.org/abs/2612.40457). Machine psychology, Human-AI interaction, Theory of mind, Personality and persona
+- [SuperSycophantic: Stress-Testing Frontier Models from Single- to Multi-Turn Sycophancy](https://arxiv.org/abs/2612.40612). Sycophancy and deception
+- [Thinking with Metacognition: Rebalanced Exploration-Exploitation in LLMs](https://arxiv.org/abs/2612.40806). Self-knowledge
+- [LLM Personas as Creative Partners: How Synthetic Stakeholder Roles Shape Video-Based Ideation](https://arxiv.org/abs/2612.40674). Personality and persona, Emotion and empathy
+- [Auth2State: Benchmarking Personalized Privacy in LLM Agent Memory](https://arxiv.org/abs/2612.40465). Personality and persona
+- [Human Preferences of Sycophantic Behavior in Language Models](https://arxiv.org/abs/2612.39894). Sycophancy and deception
 
-30 papers across 5 days so far. [Browse the archive](papers/).
+36 papers across 6 days so far. [Browse the archive](papers/).
 <!-- latest:end -->
 
 ### Other areas I follow
 
 <!-- areas:start -->
-- LLM agents: [2026-12-24](papers/llm-agents/2026/2026-12-24.md), [all days](papers/llm-agents/)
-- Reasoning in language models: [2026-12-24](papers/reasoning/2026/2026-12-24.md), [all days](papers/reasoning/)
-- Reinforcement learning for language models: [2026-12-24](papers/reinforcement-learning/2026/2026-12-24.md), [all days](papers/reinforcement-learning/)
+- LLM agents: [2026-12-25](papers/llm-agents/2026/2026-12-25.md), [all days](papers/llm-agents/)
+- Reasoning in language models: [2026-12-25](papers/reasoning/2026/2026-12-25.md), [all days](papers/reasoning/)
+- Reinforcement learning for language models: [2026-12-25](papers/reinforcement-learning/2026/2026-12-25.md), [all days](papers/reinforcement-learning/)
 <!-- areas:end -->
 
 ## How papers are picked
