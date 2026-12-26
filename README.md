@@ -9,16 +9,16 @@ The digest is built automatically by [`digest.py`](digest.py), which runs once a
 ## Latest
 
 <!-- latest:start -->
-**2026-12-25** ([full digest](papers/2026/2026-12-25.md))
+**2026-12-26** ([full digest](papers/2026/2026-12-26.md))
 
-- [The LLM as Social Actor: Toward a Dyadic Psychology of Conversational AI](https://arxiv.org/abs/2612.40457). Machine psychology, Human-AI interaction, Theory of mind, Personality and persona
-- [SuperSycophantic: Stress-Testing Frontier Models from Single- to Multi-Turn Sycophancy](https://arxiv.org/abs/2612.40612). Sycophancy and deception
-- [Thinking with Metacognition: Rebalanced Exploration-Exploitation in LLMs](https://arxiv.org/abs/2612.40806). Self-knowledge
-- [LLM Personas as Creative Partners: How Synthetic Stakeholder Roles Shape Video-Based Ideation](https://arxiv.org/abs/2612.40674). Personality and persona, Emotion and empathy
-- [Auth2State: Benchmarking Personalized Privacy in LLM Agent Memory](https://arxiv.org/abs/2612.40465). Personality and persona
-- [Human Preferences of Sycophantic Behavior in Language Models](https://arxiv.org/abs/2612.39894). Sycophancy and deception
+- [Love an Elephant, Write Larger Numbers: Subliminal Traces Carry the Meaning of a Trait](https://arxiv.org/abs/2612.40074). Personality and persona, Emotion and empathy
+- [When ChatGPT Calls You "My Love": Analyzing Personal Address Terms in Naturalistic Human-AI Conversations](https://arxiv.org/abs/2612.31799). Personality and persona, Human-AI interaction
+- [S2Bench: Evaluating Large Language Models for Survey-Grounded Social Simulation](https://arxiv.org/abs/2612.30427). Agents in society, Personality and persona
+- [Can Multi-Agent Systems Synthesize Knowledge through Discussions? Analyzing Argumentative Reasoning in Distributed Knowledge Settings](https://arxiv.org/abs/2612.30367). Agents in society, Sycophancy and deception
+- [DemenCare: Caregiver-Centric Metrics and Pilot Evaluation for Informal Dementia Caregiver Support](https://arxiv.org/abs/2612.41344). Emotion and empathy
+- [Inference-Time Attention Manipulation](https://arxiv.org/abs/2612.39943). Sycophancy and deception
 
-36 papers across 6 days so far. [Browse the archive](papers/).
+42 papers across 7 days so far. [Browse the archive](papers/).
 <!-- latest:end -->
 
 ### Other areas I follow
