@@ -9,16 +9,16 @@ The digest is built automatically by [`digest.py`](digest.py), which runs once a
 ## Latest
 
 <!-- latest:start -->
-**2026-12-26** ([full digest](papers/2026/2026-12-26.md))
+**2026-12-27** ([full digest](papers/2026/2026-12-27.md))
 
-- [Love an Elephant, Write Larger Numbers: Subliminal Traces Carry the Meaning of a Trait](https://arxiv.org/abs/2612.40074). Personality and persona, Emotion and empathy
-- [When ChatGPT Calls You "My Love": Analyzing Personal Address Terms in Naturalistic Human-AI Conversations](https://arxiv.org/abs/2612.31799). Personality and persona, Human-AI interaction
-- [S2Bench: Evaluating Large Language Models for Survey-Grounded Social Simulation](https://arxiv.org/abs/2612.30427). Agents in society, Personality and persona
-- [Can Multi-Agent Systems Synthesize Knowledge through Discussions? Analyzing Argumentative Reasoning in Distributed Knowledge Settings](https://arxiv.org/abs/2612.30367). Agents in society, Sycophancy and deception
-- [DemenCare: Caregiver-Centric Metrics and Pilot Evaluation for Informal Dementia Caregiver Support](https://arxiv.org/abs/2612.41344). Emotion and empathy
-- [Inference-Time Attention Manipulation](https://arxiv.org/abs/2612.39943). Sycophancy and deception
+- [SIEVE: Schema-Adaptive Moral Evidence Selection for Large Language Models](https://arxiv.org/abs/2612.39601). Morality and values
+- [Guidelines for Using LLM-Based Personas in Automated Evaluation: Lessons from 27 Human-Centered Datasets](https://arxiv.org/abs/2612.39256). Personality and persona
+- [MemoryMate: Exploring Conversational Guidance to Foster Photo-Based Memory Recall and Reflection](https://arxiv.org/abs/2612.38782). Emotion and empathy, Personality and persona, Self-knowledge
+- [AfriNameBench: Evaluating Cultural Understanding and Fairness of Large Language Models on African Personal Names](https://arxiv.org/abs/2612.38467). Personality and persona
+- [HingeTrace: Learning Transferable 3D Motion Guidance for Articulated Object Manipulation](https://arxiv.org/abs/2612.36514). Sycophancy and deception
+- [Use, but Verify: The Promise and Limits of AI in Psychological Research](https://arxiv.org/abs/2612.36309). Machine psychology
 
-42 papers across 7 days so far. [Browse the archive](papers/).
+48 papers across 8 days so far. [Browse the archive](papers/).
 <!-- latest:end -->
 
 ### Other areas I follow
