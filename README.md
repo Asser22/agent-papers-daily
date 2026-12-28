@@ -9,24 +9,24 @@ The digest is built automatically by [`digest.py`](digest.py), which runs once a
 ## Latest
 
 <!-- latest:start -->
-**2026-12-27** ([full digest](papers/2026/2026-12-27.md))
+**2026-12-28** ([full digest](papers/2026/2026-12-28.md))
 
-- [SIEVE: Schema-Adaptive Moral Evidence Selection for Large Language Models](https://arxiv.org/abs/2612.39601). Morality and values
-- [Guidelines for Using LLM-Based Personas in Automated Evaluation: Lessons from 27 Human-Centered Datasets](https://arxiv.org/abs/2612.39256). Personality and persona
-- [MemoryMate: Exploring Conversational Guidance to Foster Photo-Based Memory Recall and Reflection](https://arxiv.org/abs/2612.38782). Emotion and empathy, Personality and persona, Self-knowledge
-- [AfriNameBench: Evaluating Cultural Understanding and Fairness of Large Language Models on African Personal Names](https://arxiv.org/abs/2612.38467). Personality and persona
-- [HingeTrace: Learning Transferable 3D Motion Guidance for Articulated Object Manipulation](https://arxiv.org/abs/2612.36514). Sycophancy and deception
-- [Use, but Verify: The Promise and Limits of AI in Psychological Research](https://arxiv.org/abs/2612.36309). Machine psychology
+- [Community-Grounded Memory: Cold-Start Personalization for LLM Assistants from User Attributes](https://arxiv.org/abs/2612.36431). Personality and persona
+- [Stage-adaptive versus single-prompt large language model counseling service with the same persona prompt under two conversation models in a public kiosk service](https://arxiv.org/abs/2612.36090). Personality and persona
+- [Recovery Misread as Relapse: Benchmarking Temporal Trajectory Blindness in Social Media Mental Health Screening](https://arxiv.org/abs/2612.35202). Human-AI interaction
+- [A Cross-Embodiment Agent for Humanoid Loco-Manipulation](https://arxiv.org/abs/2612.35138). Sycophancy and deception
+- [SafeRobo: Real-World Data for Training Generalist Robots in Safe Manipulation](https://arxiv.org/abs/2612.35137). Sycophancy and deception
+- [Blame Laundering: Log Deletion Attacks on Multi-Agent Failure Attribution](https://arxiv.org/abs/2612.32947). Agents in society
 
-48 papers across 8 days so far. [Browse the archive](papers/).
+54 papers across 9 days so far. [Browse the archive](papers/).
 <!-- latest:end -->
 
 ### Other areas I follow
 
 <!-- areas:start -->
-- LLM agents: [2026-12-27](papers/llm-agents/2026/2026-12-27.md), [all days](papers/llm-agents/)
-- Reasoning in language models: [2026-12-27](papers/reasoning/2026/2026-12-27.md), [all days](papers/reasoning/)
-- Reinforcement learning for language models: [2026-12-27](papers/reinforcement-learning/2026/2026-12-27.md), [all days](papers/reinforcement-learning/)
+- LLM agents: [2026-12-28](papers/llm-agents/2026/2026-12-28.md), [all days](papers/llm-agents/)
+- Reasoning in language models: [2026-12-28](papers/reasoning/2026/2026-12-28.md), [all days](papers/reasoning/)
+- Reinforcement learning for language models: [2026-12-28](papers/reinforcement-learning/2026/2026-12-28.md), [all days](papers/reinforcement-learning/)
 <!-- areas:end -->
 
 ## How papers are picked
