@@ -9,24 +9,24 @@ The digest is built automatically by [`digest.py`](digest.py), which runs once a
 ## Latest
 
 <!-- latest:start -->
-**2026-12-28** ([full digest](papers/2026/2026-12-28.md))
+**2026-12-29** ([full digest](papers/2026/2026-12-29.md))
 
-- [Community-Grounded Memory: Cold-Start Personalization for LLM Assistants from User Attributes](https://arxiv.org/abs/2612.36431). Personality and persona
-- [Stage-adaptive versus single-prompt large language model counseling service with the same persona prompt under two conversation models in a public kiosk service](https://arxiv.org/abs/2612.36090). Personality and persona
-- [Recovery Misread as Relapse: Benchmarking Temporal Trajectory Blindness in Social Media Mental Health Screening](https://arxiv.org/abs/2612.35202). Human-AI interaction
-- [A Cross-Embodiment Agent for Humanoid Loco-Manipulation](https://arxiv.org/abs/2612.35138). Sycophancy and deception
-- [SafeRobo: Real-World Data for Training Generalist Robots in Safe Manipulation](https://arxiv.org/abs/2612.35137). Sycophancy and deception
-- [Blame Laundering: Log Deletion Attacks on Multi-Agent Failure Attribution](https://arxiv.org/abs/2612.32947). Agents in society
+- [IncluESD: Towards Inclusive Emotional Support Dialogue Systems](https://arxiv.org/abs/2612.44147). Emotion and empathy
+- [Insights into AI-Generated Phishing Emails: Quality, Manipulation, and Evasion Strength](https://arxiv.org/abs/2612.41528). Sycophancy and deception, Personality and persona, Machine psychology
+- [Decorum: Rule Evolution in Multi-Agent Forums](https://arxiv.org/abs/2612.45269). Agents in society, Personality and persona
+- [Auditing Prosodic Faithfulness in Audio-LLM Speech Emotion Explanations](https://arxiv.org/abs/2612.43503). Emotion and empathy
+- [AgentTreadmill: Scalable and Sustained Network Deception Against AI Agents](https://arxiv.org/abs/2612.41517). Sycophancy and deception, Agents in society
+- [Reasoning as Alibi: Introspective Blindness and Observer Collapse in Emergent AI Defeat Devices](https://arxiv.org/abs/2612.34295). Self-knowledge
 
-54 papers across 9 days so far. [Browse the archive](papers/).
+60 papers across 10 days so far. [Browse the archive](papers/).
 <!-- latest:end -->
 
 ### Other areas I follow
 
 <!-- areas:start -->
-- LLM agents: [2026-12-28](papers/llm-agents/2026/2026-12-28.md), [all days](papers/llm-agents/)
-- Reasoning in language models: [2026-12-28](papers/reasoning/2026/2026-12-28.md), [all days](papers/reasoning/)
-- Reinforcement learning for language models: [2026-12-28](papers/reinforcement-learning/2026/2026-12-28.md), [all days](papers/reinforcement-learning/)
+- LLM agents: [2026-12-29](papers/llm-agents/2026/2026-12-29.md), [all days](papers/llm-agents/)
+- Reasoning in language models: [2026-12-29](papers/reasoning/2026/2026-12-29.md), [all days](papers/reasoning/)
+- Reinforcement learning for language models: [2026-12-29](papers/reinforcement-learning/2026/2026-12-29.md), [all days](papers/reinforcement-learning/)
 <!-- areas:end -->
 
 ## How papers are picked
