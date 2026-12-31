@@ -9,24 +9,24 @@ The digest is built automatically by [`digest.py`](digest.py), which runs once a
 ## Latest
 
 <!-- latest:start -->
-**2026-12-30** ([full digest](papers/2026/2026-12-30.md))
+**2026-12-31** ([full digest](papers/2026/2026-12-31.md))
 
-- [The Firefly Effect: Emergent Temporal Synchronization of Multi-Agent LLMs](https://arxiv.org/abs/2612.46851). Agents in society, Personality and persona
-- [Continual Self-Improvement for Personal Agents](https://arxiv.org/abs/2612.46397). Personality and persona
-- [Whose Stance Is It? Political Persona Prompting in LLM Stance Classification](https://arxiv.org/abs/2612.45650). Personality and persona
-- [Exploring Shared Emotion Geometry and Cross-Lingual Control through Language Calibration](https://arxiv.org/abs/2612.43431). Emotion and empathy
-- [DexHarness: Harness Learning for Dexterous Manipulation](https://arxiv.org/abs/2612.42300). Sycophancy and deception
-- [RoboX: Scaffolding End-to-End Training for Robot Manipulation Agents](https://arxiv.org/abs/2612.46910). Sycophancy and deception
+- [ArtEmotion-28: A 28-Language Benchmark for Culture-Dependent Emotion in Vision and Language](https://arxiv.org/abs/2612.48866). Emotion and empathy
+- [Strategic Deception in Human--AI Multiagent Systems](https://arxiv.org/abs/2612.47633). Sycophancy and deception, Agents in society
+- [Can Personalized Agents Really Forget? A Multi-Scenario Benchmark for Selective Forgetting](https://arxiv.org/abs/2612.44150). Personality and persona
+- [MiniDots: A Minimalist Harness for Proactive and Personal Agents](https://arxiv.org/abs/2612.42491). Personality and persona
+- [PreMo: Decoding Motion Trajectory from Frozen Vision Language Models for Robot Manipulation](https://arxiv.org/abs/2612.47921). Sycophancy and deception
+- [PsyLib: A Formalized Library of Verifiable Psychological Findings for Large Language Models](https://arxiv.org/abs/2612.44179). Machine psychology
 
-66 papers across 11 days so far. [Browse the archive](papers/).
+72 papers across 12 days so far. [Browse the archive](papers/).
 <!-- latest:end -->
 
 ### Other areas I follow
 
 <!-- areas:start -->
-- LLM agents: [2026-12-30](papers/llm-agents/2026/2026-12-30.md), [all days](papers/llm-agents/)
-- Reasoning in language models: [2026-12-30](papers/reasoning/2026/2026-12-30.md), [all days](papers/reasoning/)
-- Reinforcement learning for language models: [2026-12-30](papers/reinforcement-learning/2026/2026-12-30.md), [all days](papers/reinforcement-learning/)
+- LLM agents: [2026-12-31](papers/llm-agents/2026/2026-12-31.md), [all days](papers/llm-agents/)
+- Reasoning in language models: [2026-12-31](papers/reasoning/2026/2026-12-31.md), [all days](papers/reasoning/)
+- Reinforcement learning for language models: [2026-12-31](papers/reinforcement-learning/2026/2026-12-31.md), [all days](papers/reinforcement-learning/)
 <!-- areas:end -->
 
 ## How papers are picked
