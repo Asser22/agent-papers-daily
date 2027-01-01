@@ -25,7 +25,7 @@ The digest is built automatically by [`digest.py`](digest.py), which runs once a
 
 <!-- areas:start -->
 - LLM agents: [2027-01-01](papers/llm-agents/2027/2027-01-01.md), [all days](papers/llm-agents/)
-- Reasoning in language models: [2026-12-31](papers/reasoning/2026/2026-12-31.md), [all days](papers/reasoning/)
+- Reasoning in language models: [2027-01-01](papers/reasoning/2027/2027-01-01.md), [all days](papers/reasoning/)
 - Reinforcement learning for language models: [2026-12-31](papers/reinforcement-learning/2026/2026-12-31.md), [all days](papers/reinforcement-learning/)
 <!-- areas:end -->
 
