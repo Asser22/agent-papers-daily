@@ -9,24 +9,24 @@ The digest is built automatically by [`digest.py`](digest.py), which runs once a
 ## Latest
 
 <!-- latest:start -->
-**2026-12-31** ([full digest](papers/2026/2026-12-31.md))
+**2027-01-01** ([full digest](papers/2027/2027-01-01.md))
 
-- [ArtEmotion-28: A 28-Language Benchmark for Culture-Dependent Emotion in Vision and Language](https://arxiv.org/abs/2612.48866). Emotion and empathy
-- [Strategic Deception in Human--AI Multiagent Systems](https://arxiv.org/abs/2612.47633). Sycophancy and deception, Agents in society
-- [Can Personalized Agents Really Forget? A Multi-Scenario Benchmark for Selective Forgetting](https://arxiv.org/abs/2612.44150). Personality and persona
-- [MiniDots: A Minimalist Harness for Proactive and Personal Agents](https://arxiv.org/abs/2612.42491). Personality and persona
-- [PreMo: Decoding Motion Trajectory from Frozen Vision Language Models for Robot Manipulation](https://arxiv.org/abs/2612.47921). Sycophancy and deception
-- [PsyLib: A Formalized Library of Verifiable Psychological Findings for Large Language Models](https://arxiv.org/abs/2612.44179). Machine psychology
+- [Language model personas express traits despite attenuated person-situation dynamics](https://arxiv.org/abs/2612.50055). Personality and persona
+- [On the reliability of introspective self-reports in language models](https://arxiv.org/abs/2612.49305). Self-knowledge
+- [Praise Is More Obvious, Agreement Is More Harmful: Two Forms of AI Sycophancy Have Different Consequences](https://arxiv.org/abs/2612.49626). Sycophancy and deception, Personality and persona
+- [PersonalOSWorld: Benchmarking Persistent Personal Agents in Real Computer Environments](https://arxiv.org/abs/2612.51073). Personality and persona, Sycophancy and deception
+- [StreamAffect: Reading Emotion from a Language Model While It Writes](https://arxiv.org/abs/2612.50764). Emotion and empathy
+- [Sycophancy as Reweighting: An Interpretable Model of How LLMs Yield to Users](https://arxiv.org/abs/2612.50619). Sycophancy and deception
 
-72 papers across 12 days so far. [Browse the archive](papers/).
+78 papers across 13 days so far. [Browse the archive](papers/).
 <!-- latest:end -->
 
 ### Other areas I follow
 
 <!-- areas:start -->
-- LLM agents: [2026-12-31](papers/llm-agents/2026/2026-12-31.md), [all days](papers/llm-agents/)
-- Reasoning in language models: [2026-12-31](papers/reasoning/2026/2026-12-31.md), [all days](papers/reasoning/)
-- Reinforcement learning for language models: [2026-12-31](papers/reinforcement-learning/2026/2026-12-31.md), [all days](papers/reinforcement-learning/)
+- LLM agents: [2027-01-01](papers/llm-agents/2027/2027-01-01.md), [all days](papers/llm-agents/)
+- Reasoning in language models: [2027-01-01](papers/reasoning/2027/2027-01-01.md), [all days](papers/reasoning/)
+- Reinforcement learning for language models: [2027-01-01](papers/reinforcement-learning/2027/2027-01-01.md), [all days](papers/reinforcement-learning/)
 <!-- areas:end -->
 
 ## How papers are picked
